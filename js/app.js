@@ -1,7 +1,8 @@
 // Configuración de idiomas
 const translations = {
-    es: {
+    'es-MX': {
         title: "Generador de Seriales Ultra Únicos",
+        pageTitle: "Generador de Seriales Ultra Únicos",
         segmentLength: "Tamaño de Segmentos:",
         totalRandomLength: "Caracteres Aleatorios:",
         prefix: "Prefijo (Opcional):",
@@ -23,8 +24,9 @@ const translations = {
         createdOn: "Serial creado el:",
         at: "a las"
     },
-    en: {
+    'en-US': {
         title: "Ultra Unique Serial Generator",
+        pageTitle: "Ultra Unique Serial Generator",
         segmentLength: "Segment Size:",
         totalRandomLength: "Random Characters:",
         prefix: "Prefix (Optional):",
@@ -49,7 +51,7 @@ const translations = {
 };
 
 // Estado global de la aplicación
-let currentLanguage = 'es';
+let currentLanguage = 'en-US';
 let currentSerial = '';
 let currentTab = 'generator';
 
@@ -195,7 +197,7 @@ function formatDecodedDate(date, language = 'es') {
         timeZoneName: 'short'
     };
 
-    const locale = language === 'es' ? 'es-ES' : 'en-US';
+    const locale = language === 'es-MX' ? 'es-MX' : 'en-US';
     return date.toLocaleDateString(locale, options);
 }
 
@@ -228,6 +230,14 @@ function handleDecodeSerial() {
 // Función para cambiar el idioma
 function changeLanguage(lang) {
     currentLanguage = lang;
+    const t = translations[currentLanguage];
+    
+    // Actualizar título de la página
+    document.title = t.pageTitle;
+    
+    // Actualizar atributo lang del HTML para SEO
+    document.documentElement.lang = lang;
+    
     updateUI();
     
     // Actualizar botones de idioma
@@ -261,7 +271,7 @@ function updateUI() {
     document.getElementById('decodeButton').textContent = t.decodeButton;
     
     // Actualizar placeholder del input de serial
-    document.getElementById('serialInput').placeholder = currentLanguage === 'es' ? 
+    document.getElementById('serialInput').placeholder = currentLanguage === 'es-MX' ? 
         'Ejemplo: PRODKEY-1ABCD23-EF45-GH67' : 
         'Example: PRODKEY-1ABCD23-EF45-GH67';
     
@@ -273,15 +283,15 @@ function updateUI() {
     
     // Actualizar mensaje inicial si es necesario
     const serialOutput = document.getElementById('serialOutput');
-    if (serialOutput.textContent === translations.es.initialMessage || 
-        serialOutput.textContent === translations.en.initialMessage) {
+    if (serialOutput.textContent === translations['es-MX'].initialMessage || 
+        serialOutput.textContent === translations['en-US'].initialMessage) {
         serialOutput.textContent = t.initialMessage;
     }
     
     // Actualizar mensaje inicial del decodificador si es necesario
     const dateOutput = document.getElementById('dateOutput');
-    if (dateOutput.textContent === translations.es.dateOutputInitial || 
-        dateOutput.textContent === translations.en.dateOutputInitial) {
+    if (dateOutput.textContent === translations['es-MX'].dateOutputInitial || 
+        dateOutput.textContent === translations['en-US'].dateOutputInitial) {
         dateOutput.textContent = t.dateOutputInitial;
     }
 }
@@ -342,7 +352,7 @@ function copyToClipboard() {
 // Inicialización cuando el DOM esté listo
 document.addEventListener('DOMContentLoaded', () => {
     // Cargar preferencias del localStorage
-    const savedLanguage = localStorage.getItem('preferredLanguage') || 'es';
+    const savedLanguage = localStorage.getItem('preferredLanguage') || 'en-US';
     const savedTab = localStorage.getItem('preferredTab') || 'generator';
     currentLanguage = savedLanguage;
     currentTab = savedTab;
